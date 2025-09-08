@@ -160,12 +160,13 @@ def classification(isotopes_in_package):    #define function to classify the pac
             "Sum of isotopes activity concentration in mixture [kBq/kg]": [round(sum_act_concent_mixture, 9)],
             "A1 for the mixture of isotopes [TBq]": [round(A1_mixture, 7)],
             "A2 for the mixture of isotopes [TBq]": [round(A2_mixture, 7)],
+            "Multiple of A2": [round(sumActivity/A2_mixture, 7)],
             "Transport security threshold for the mixture of isotopes [TBq]": [round(T_mixture, 7)],
             "D-Value for the mixture of isotopes [TBq]": [round(D_mixture, 7)],
             "Activity concentration limit for exempt material for mixture of isotopes [kBq/kg]": [round(act_conc_limit_mixture, 7)],
-            "Excepted package special form: ] 0.001*A1": [round(sumActivity / A1_mixture * 1000, 7)],
-            "Excepted package solid: ] 0.001*A2": [round(sumActivity / A2_mixture * 1000, 7)],
-            "Excepted package liquid: ] 0.0001*A2": [round(sumActivity / A2_mixture * 10000, 7)],
+            "Excepted package special form: 0.001*A1": [round(sumActivity / A1_mixture * 1000, 7)],
+            "Excepted package solid:  0.001*A2": [round(sumActivity / A2_mixture * 1000, 7)],
+            "Excepted package liquid:  0.0001*A2": [round(sumActivity / A2_mixture * 10000, 7)],
             "LSA-I: 30*activity concentration limit": [round(sum_act_concent_mixture / act_conc_limit_mixture /30, 2)],
             "LSA-II: 0.00001*A2 solid": [round(sum_act_concent_mixture/1000000000000 /  A2_mixture / 0.0001, 7)],
             "LSA-II: 0.00001*A2 liquid": [round(sum_act_concent_mixture/1000000000000 /  A2_mixture / 0.00001, 7)],
@@ -182,12 +183,13 @@ def classification(isotopes_in_package):    #define function to classify the pac
             "Sum of isotopes activity concentration in mixture [kBq/kg]",
             "A1 for the mixture of isotopes [TBq]",
             "A2 for the mixture of isotopes [TBq]",
+            "Multiple of A2",
             "Transport security threshold for the mixture of isotopes [TBq]",
             "D-Value for the mixture of isotopes [TBq]",
             "Activity concentration limit for exempt material for mixture of isotopes [kBq/kg]",
-            "Excepted package special form: ] 0.001*A1",
-            "Excepted package solid: ] 0.001*A2",
-            "Excepted package liquid: ] 0.0001*A2",
+            "Excepted package special form: 0.001*A1",
+            "Excepted package solid: 0.001*A2",
+            "Excepted package liquid: 0.0001*A2",
             "LSA-I: 30*activity concentration limit",
             "LSA-II: 0.0001*A2 solid",
             "LSA-II: 0.00001*A2 liquid",
@@ -199,7 +201,7 @@ def classification(isotopes_in_package):    #define function to classify the pac
 
         # Create dataframe to display summary of calculations
         df_summary = pd.DataFrame(data)
-        st.dataframe(df_summary.T,  column_config= {"_index": st.column_config.Column("",width=400)})   #display dataframe with selected isotopes   
+        st.dataframe(df_summary.T,  column_config= {"_index": st.column_config.Column("",width="content")})   #display dataframe with selected isotopes   
 
 
 ################################## STREAMLIT APP #####################################
@@ -239,7 +241,7 @@ df_selected_isotopes = df.loc[isotope_names]
 activities = [isotope.activity * 1000000 for isotope in st.session_state['radionuclides']]
 df_selected_isotopes.insert(0, 'Isotope activity [MBq]', activities)
 
-st.dataframe( df_selected_isotopes.T,  column_config= {"_index": st.column_config.Column("",width=300)})  #display dataframe with selected isotopes
+st.dataframe( df_selected_isotopes.T,  column_config= {"_index": st.column_config.Column("",width="large")})  #display dataframe with selected isotopes
 
 
 classification(st.session_state['radionuclides']) #call the function to classify the package based on isotopes and their activities
