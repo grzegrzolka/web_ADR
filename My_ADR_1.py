@@ -92,8 +92,8 @@ def classification(isotopes_in_package):    #define function to classify the pac
         st.markdown(f"###### :blue[D-Value for the mixture of isotopes:]  {round(D_mixture, 7)} [TBq]")
         st.text(f"- A/D ratio: {round(sumActivity/D_mixture, 7)}")
 
-        st.markdown(f"###### :blue[Activity concentration limit for exempt material for mixture of isotopes: ] {round(act_conc_limit_mixture, 7)} [kBq/kg]")
-        st.text(f"- activity concentration limit for exempt material for mixture of isotopes / activity concentration of isotopes in mixture: {format(round(sum_act_concent_mixture/act_conc_limit_mixture, 7))}")
+        st.markdown(f"###### :blue[Activity concentration limit for exempt material for mixture of isotopes: ] {round(act_conc_limit_mixture, 3)} [kBq/kg]")
+        st.text(f"- activity concentration limit for exempt material for mixture of isotopes / activity concentration of isotopes in mixture: {format(round(sum_act_concent_mixture/act_conc_limit_mixture, 3))}")
 
         st.divider()
 
@@ -156,14 +156,14 @@ def classification(isotopes_in_package):    #define function to classify the pac
 
         data = {
             "Sum of isotopes activity [TBq]": [round(sumActivity, 12)],
-            "Sum of isotopes activity [MBq]": [round(sumActivity*1000000, 9)],
-            "Sum of isotopes activity concentration in mixture [kBq/kg]": [round(sum_act_concent_mixture, 9)],
+            "Sum of isotopes activity [MBq]": [round(sumActivity*1000000, 3)],
+            "Sum of isotopes activity concentration in mixture [kBq/kg]": [round(sum_act_concent_mixture, 1)],
             "A1 for the mixture of isotopes [TBq]": [round(A1_mixture, 7)],
             "A2 for the mixture of isotopes [TBq]": [round(A2_mixture, 7)],
             "Multiple of A2": [round(sumActivity/A2_mixture, 7)],
             "Transport security threshold for the mixture of isotopes [TBq]": [round(T_mixture, 7)],
             "D-Value for the mixture of isotopes [TBq]": [round(D_mixture, 7)],
-            "Activity concentration limit for exempt material for mixture of isotopes [kBq/kg]": [round(act_conc_limit_mixture, 7)],
+            "Activity concentration limit for exempt material for mixture of isotopes [kBq/kg]": [round(act_conc_limit_mixture, 1)],
             "Excepted package special form: 0.001*A1": [round(sumActivity / A1_mixture * 1000, 7)],
             "Excepted package solid:  0.001*A2": [round(sumActivity / A2_mixture * 1000, 7)],
             "Excepted package liquid:  0.0001*A2": [round(sumActivity / A2_mixture * 10000, 7)],
@@ -201,7 +201,7 @@ def classification(isotopes_in_package):    #define function to classify the pac
 
         # Create dataframe to display summary of calculations
         df_summary = pd.DataFrame(data)
-        st.dataframe(df_summary.T,  column_config= {"_index": st.column_config.Column("",width="content")})   #display dataframe with selected isotopes   
+        st.dataframe(df_summary.T,  column_config= {"_index": st.column_config.Column("", width = "large")})   #display dataframe with selected isotopes   
 
 
 ################################## STREAMLIT APP #####################################
@@ -238,10 +238,10 @@ st.markdown(f"###### :blue[package content mass: {mass} kg]")
 isotope_names = [isotope.isotope_name for isotope in st.session_state['radionuclides']]
 df_selected_isotopes = df.loc[isotope_names]
 
-activities = [isotope.activity * 1000000 for isotope in st.session_state['radionuclides']]
+activities = [round(isotope.activity * 1000000,2) for isotope in st.session_state['radionuclides']]
 df_selected_isotopes.insert(0, 'Isotope activity [MBq]', activities)
 
-st.dataframe( df_selected_isotopes.T,  column_config= {"_index": st.column_config.Column("",width="large")})  #display dataframe with selected isotopes
+st.dataframe( df_selected_isotopes.T,  column_config= {"_index": st.column_config.Column("", width = "large")})  #display dataframe with selected isotopes
 
 
 classification(st.session_state['radionuclides']) #call the function to classify the package based on isotopes and their activities
