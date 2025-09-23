@@ -201,7 +201,7 @@ def classification(isotopes_in_package):    #define function to classify the pac
 
         # Create dataframe to display summary of calculations
         df_summary = pd.DataFrame(data)
-        st.dataframe(df_summary.T,  column_config= {"_index": st.column_config.Column("", width = "large")})   #display dataframe with selected isotopes   
+        st.dataframe(df_summary.T,  column_config= {"_index": st.column_config.Column("", width = "None")})   #display dataframe with selected isotopes   
 
 
 ################################## STREAMLIT APP #####################################
@@ -241,7 +241,7 @@ df_selected_isotopes = df.loc[isotope_names]
 activities = [round(isotope.activity * 1000000,2) for isotope in st.session_state['radionuclides']]
 df_selected_isotopes.insert(0, 'Isotope activity [MBq]', activities)
 
-st.dataframe( df_selected_isotopes.T,  column_config= {"_index": st.column_config.Column("", width = "large")})  #display dataframe with selected isotopes
+st.dataframe( df_selected_isotopes.T,  column_config= {"_index": st.column_config.Column("", width = "medium")})  #display dataframe with selected isotopes
 
 
 classification(st.session_state['radionuclides']) #call the function to classify the package based on isotopes and their activities
